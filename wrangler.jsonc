@@ -1,0 +1,27 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "zmt-image-page",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-03-03",
+    "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "zmt-image",
+          "database_id": "9d026351-c8ff-49eb-a1e4-636eb2e1a159"
+        }
+    ],
+    "secrets_store_secrets": [
+        {
+            "store_id": "b64fdff786e84430842fc8b2c59dd92c",
+            "binding": "SECRET",
+            "secret_name": "zmt-image"
+        }
+    ],
+	"observability": {
+		"enabled": true
+	}
+}
